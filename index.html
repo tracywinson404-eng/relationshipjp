@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="zh-HK">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>日本演藝圈權力與爆料關係圖 (終極無錯版)</title>
+    <script type="module">
+        import mermaid from 'https://cdn.jsdelivr.net/npm/mermaid@10/dist/mermaid.esm.min.mjs';
+        mermaid.initialize({ 
+            startOnLoad: true,
+            theme: 'default',
+            flowchart: { 
+                useMaxWidth: false,
+                htmlLabels: true,
+                curve: 'basis'
+            }
+        });
+    </script>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #1e1e1e;
+            color: #ffffff;
+            margin: 0;
+            padding: 20px;
+        }
+        .diagram-outer-container {
+            width: 100%;
+            height: 90vh;
+            overflow: auto;
+            background: #ffffff;
+            border-radius: 8px;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+        .mermaid {
+            display: flex;
+            justify-content: center;
+        }
+    </style>
+</head>
+<body>
+
+<div class="diagram-outer-container">
+    <pre class="mermaid">
+graph TD
+    %% 1. 核心權力層
+    subgraph PowerSystem["核心權力天花板"]
+        Power["日本演藝圈權力天花板"]
+        Burning["BURNING PRODUCTION<br>會長: 周防郁雄"]
+        Watanabe["渡邊娛樂 Watanabe<br>傳統建制家族"]
+        Amuse["AMUSE<br>上市資本機器"]
+
+        Power ==> Burning
+        Power ==> Watanabe
+        Power ==> Amuse
+    end
+
+    %% 2. 派系資源
+    subgraph Factions["派系與資源控制網"]
+        Burning ==> Onjyo["音事協<br>行業鐵律/地下秩序"]
+        Onjyo ==> Underworld["裏社會<br>非建制威懾"]
+        
+        Watanabe ==> Dentsu["電通 / 富士 / 自民黨"]
+        Amuse ==> Corporate["財閥 / 東寶 / NHK"]
+    end
+
+    %% 3. 特權控制與中心人物
+    subgraph ControlHub["媒體控制與焦點人物"]
+        Dentsu ==> Control["公關協調與<br>媒體集體沉默特權"]
+        Corporate ==> Control
+        Underworld -.-> Control
+        
+        Watanabe ==> Shirota["城田 優<br>2020拆彈獨立"]
+        Control ==> Shirota
+    end
+
+    %% 4. 帥哥圈與爭議關係網
+    subgraph AmuseConflict["Amuse 藝人與感情爭議網"]
+        Amuse ==> Sato["佐藤 健<br>壟斷一線資源"]
+        Amuse ==> MiuraH["三浦 春馬<br>合約控制/階級管理"]
+        
+        Sato -.-> Taka["ONE OK ROCK Taka<br>親友"]
+        Taka -.-> MiuraH
+        MiuraS["三浦 翔平"] -.-> MiuraH
+        
+        MiuraH == "雙向嫌惡 / 關係惡劣" ==> Shirota
+        Shirota == "事後自稱親友 / 代役" ==> MiuraH
+        
+        Shirota == "肉體關係疑雲" ==> Sakurako["大原 櫻子"]
+        Mackenyu["新田 真劍佑<br>元戀人"] ==> Sakurako
+    end
+
+    %% 5. 爆料風暴圈
+    subgraph GaaSyyZone["爆料風暴圈"]
+        GaaSyy["爆料風暴圈<br>ガーシー"]
+        
+        Ayano["綾野 剛<br>私生活暴露"]
+        Watabe["渡部 建<br>安排女性/人設崩壞"]
+        Oosumi["大倉士門<br>私生活混亂暴露"]
+        Tenchim["てんちむ<br>非法賭博麻將風波"]
+        Hikaru["YouTuber Hikaru<br>逆恨み/爆料導火線"]
+        Atsushi["田村 淳<br>對談/維持朋友"]
+    end
+
+    %% 6. 黑道與詐騙線索
+    subgraph UnderworldFraud["黑道與詐騙案線索"]
+        DarkOrg["黑道組織<br>暗中牽線"] ==> Torikai["涉案人 A氏 鳥海<br>設局新詐騙/黑吃黑"]
+        Torikai ==> Nishiuchi["西內瑪利亞及其母親<br>誘騙投資1億日圓"]
+    end
+
+    %% 風暴圈跨區連線
+    Shirota ==> GaaSyy
+    GaaSyy ==> Ayano
+    GaaSyy ==> Watabe
+    GaaSyy ==> Oosumi
+    GaaSyy ==> Tenchim
+    GaaSyy ==> Hikaru
+    GaaSyy ==> Atsushi
+    GaaSyy ==> DarkOrg
+
+    %% 樣式設定
+    style Power fill:#333333,stroke:#ffffff,color:#ffffff
+    style Burning fill:#ffcccc,stroke:#ff0000,color:#000000
+    style Watanabe fill:#cce6ff,stroke:#0066cc,color:#000000
+    style Amuse fill:#ccffcc,stroke:#009933,color:#000000
+    style GaaSyy fill:#ffcc99,stroke:#ff6600,color:#000000
+    style Shirota fill:#ffffcc,stroke:#999900,color:#000000
+    style Control fill:#eeddff,stroke:#7700aa,color:#000000
+    </pre>
+</div>
+
+</body>
+</html>
